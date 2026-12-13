@@ -114,7 +114,7 @@ type BtnProps = { href?: string; to?: string; children: ReactNode; variant?: 'so
 /** Sharp-cornered button: fill sweeps up on hover, arrow swaps out and back in. */
 export function Button({ href, to, children, variant = 'solid', external }: BtnProps) {
   const cls =
-    'group relative inline-flex shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap px-6 py-3.5 text-sm font-medium transition-colors duration-500 ' +
+    'group relative inline-flex shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-medium transition-colors duration-500 ' +
     (variant === 'solid' ? 'bg-ink text-paper' : 'border border-ink/30 text-ink hover:text-paper')
   const inner = (
     <>
@@ -145,7 +145,7 @@ export function Button({ href, to, children, variant = 'solid', external }: BtnP
 }
 
 export function Chip({ children }: { children: ReactNode }) {
-  return <span className="border border-line px-2.5 py-1 font-mono text-[11.5px] text-ink-2">{children}</span>
+  return <span className="rounded-full border border-line px-3 py-1 font-mono text-[11.5px] text-ink-2">{children}</span>
 }
 
 export function GithubIcon({ size = 16 }: { size?: number }) {

@@ -50,44 +50,51 @@ export function Nav() {
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !open ? '-100%' : '0%' }}
+        animate={{ y: hidden && !open ? '-140%' : '0%' }}
         transition={{ duration: 0.45, ease: EASE }}
-        className={'fixed inset-x-0 top-0 z-50 transition-colors duration-300 ' + (scrolled || open ? 'bg-paper/95' : '')}
+        className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4"
       >
-        <div className="container-x flex h-16 items-center justify-between gap-6">
-          <Link to="/" className="group flex items-center gap-3" aria-label="Aniruddha Bane — home">
-            <span className="grid h-9 w-9 place-items-center bg-ink font-display text-sm font-semibold tracking-tight text-paper transition-colors duration-300 group-hover:bg-accent">
+        <div
+          className={
+            'relative mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-4 overflow-hidden rounded-full border pl-2 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ' +
+            (scrolled || open
+              ? 'border-line bg-paper/80 shadow-[0_8px_30px_-12px_rgba(20,33,61,0.25)] dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.7)]'
+              : 'border-line/70 bg-paper/55')
+          }
+        >
+          <Link to="/" className="group flex items-center gap-3 rounded-full pr-2" aria-label="Aniruddha Bane — home">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-[15px] font-semibold tracking-tight text-paper transition-colors duration-300 group-hover:bg-accent">
               ab
             </span>
-            <span className="display hidden text-lg !tracking-[-0.02em] sm:inline">Aniruddha Bane</span>
+            <span className="display hidden text-[17px] !tracking-[-0.01em] sm:inline">Aniruddha Bane</span>
           </Link>
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {links.map((l) => (
               <a
                 key={l.id}
                 href={`/#${l.id}`}
-                className={'relative py-1 text-sm transition-colors hover:text-ink ' + (active === l.id ? 'text-ink' : 'text-ink-2')}
+                className={'relative rounded-full px-4 py-2 text-sm transition-colors ' + (active === l.id ? 'text-paper' : 'text-ink-2 hover:text-ink')}
                 aria-current={active === l.id ? 'true' : undefined}
               >
-                {l.label}
                 {active === l.id && (
-                  <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-px bg-accent" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                  <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                 )}
+                <span className="relative">{l.label}</span>
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="hidden h-10 items-center gap-2 border border-line px-3.5 text-sm transition-colors hover:border-ink sm:flex"
+              className="hidden h-10 items-center gap-2 rounded-full border border-line px-4 text-sm transition-colors hover:border-ink sm:flex"
             >
               <GithubIcon size={14} /> GitHub
             </a>
             <ThemeToggle />
             <button
-              className="grid h-10 w-10 place-items-center border border-line md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -99,8 +106,8 @@ export function Nav() {
               </span>
             </button>
           </div>
+          <motion.span aria-hidden className="absolute inset-x-6 bottom-0 h-px origin-left bg-accent" style={{ scaleX: progress }} />
         </div>
-        <motion.div className="h-px origin-left bg-accent" style={{ scaleX: progress }} />
       </motion.header>
 
       <AnimatePresence>

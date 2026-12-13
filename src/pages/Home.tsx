@@ -272,7 +272,7 @@ function Contact() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="group relative inline-flex items-center gap-3 overflow-hidden bg-ink px-6 py-4 text-paper"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-ink px-6 py-4 text-paper"
             >
               <span aria-hidden className="absolute inset-0 translate-y-full bg-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0" />
               <GithubIcon size={18} />

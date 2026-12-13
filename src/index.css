@@ -27,9 +27,9 @@
   --color-neutral-soft: #dcd8ce;
   --color-code: #14213d;
 
-  --font-display: 'Bricolage Grotesque Variable', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-serif: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-display: 'Funnel Display Variable', 'Funnel Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Funnel Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Funnel Display Variable', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* motion tokens */
@@ -94,7 +94,7 @@
   .display {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     line-height: 0.98;
   }
   .display em {
