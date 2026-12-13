@@ -60,7 +60,7 @@ export const projects: Project[] = [
       { value: '£518k', label: 'last-year revenue from customers who have since lapsed' },
       { value: '20%', label: 'of new customers buy again the next month' },
     ],
-    cover: '/projects/retention/1_overview.png',
+    cover: '/projects/retention/1_overview.webp',
     repo: 'https://github.com/Aniruddha-Bane/customer-retention-revenue-health',
     findings: [
       {
@@ -126,10 +126,10 @@ WHERE gap_days IS NOT NULL;`,
     dashboard: {
       summary: 'A 4-page Power BI report on a star-schema model with 23 DAX measures. Every headline measure matches Python, and all 222 cohort-retention cells are identical.',
       shots: [
-        { src: '/projects/retention/1_overview.png', caption: 'Overview: revenue, orders, customers and monthly trend' },
-        { src: '/projects/retention/2_retention.png', caption: 'Retention: cohort heatmap, months 1–12' },
-        { src: '/projects/retention/3_segments.png', caption: 'Segments: RFM groups, share of revenue, recency' },
-        { src: '/projects/retention/4_leakage.png', caption: 'Leakage: cancellations by country and product' },
+        { src: '/projects/retention/1_overview.webp', caption: 'Overview: revenue, orders, customers and monthly trend' },
+        { src: '/projects/retention/2_retention.webp', caption: 'Retention: cohort heatmap, months 1–12' },
+        { src: '/projects/retention/3_segments.webp', caption: 'Segments: RFM groups, share of revenue, recency' },
+        { src: '/projects/retention/4_leakage.webp', caption: 'Leakage: cancellations by country and product' },
       ],
     },
     recommendations: [
@@ -185,7 +185,7 @@ WHERE gap_days IS NOT NULL;`,
       { value: '72%', label: 'of late orders were handed to the carrier on time' },
       { value: '17.6%', label: 'of all late orders come from one route, SP → RJ' },
     ],
-    cover: '/projects/delivery/2_satisfaction.png',
+    cover: '/projects/delivery/2_satisfaction.webp',
     repo: 'https://github.com/Aniruddha-Bane/marketplace-delivery-experience',
     findings: [
       {
@@ -258,11 +258,11 @@ FROM scored;`,
     dashboard: {
       summary: 'A 5-page Power BI report: 5-table star schema, 38 DAX measures. Headline numbers, delay buckets, stage medians, routes, sellers, categories and monthly late rates were queried with DAX and match Python.',
       shots: [
-        { src: '/projects/delivery/1_overview.png', caption: 'Overview: KPIs, late rate and review by month' },
-        { src: '/projects/delivery/2_satisfaction.png', caption: 'Delivery → Satisfaction: review by delay and by state' },
-        { src: '/projects/delivery/3_delays.png', caption: 'Where delays happen: handover vs transit, routes, promises' },
-        { src: '/projects/delivery/4_sellers.png', caption: 'Seller priority list ranked by excess late orders' },
-        { src: '/projects/delivery/5_categories.png', caption: 'Categories: reviews, freight ratio and late rate' },
+        { src: '/projects/delivery/1_overview.webp', caption: 'Overview: KPIs, late rate and review by month' },
+        { src: '/projects/delivery/2_satisfaction.webp', caption: 'Delivery → Satisfaction: review by delay and by state' },
+        { src: '/projects/delivery/3_delays.webp', caption: 'Where delays happen: handover vs transit, routes, promises' },
+        { src: '/projects/delivery/4_sellers.webp', caption: 'Seller priority list ranked by excess late orders' },
+        { src: '/projects/delivery/5_categories.webp', caption: 'Categories: reviews, freight ratio and late rate' },
       ],
     },
     recommendations: [

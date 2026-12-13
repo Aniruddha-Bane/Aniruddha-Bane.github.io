@@ -1,123 +1,139 @@
 @import 'tailwindcss';
 
-/* Design tokens. Three directions share one structure; each overrides these variables.
-   A "editorial"  — warm paper + ink, thin serif headlines (Refero editorial portfolios)
-   B "midnight"   — dark, product-style hero with one soft glow (21st.dev heroes)
-   C "bento"      — Swiss grotesk + bento grid of live tiles (UI UX Pro Max: bento / Swiss) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Design system — "type foundry × data lab"
+   Refero styles: Type foundry · Hairline grid lines · Sharp corners · White with one accent
+   UI UX Pro Max: Portfolio Grid pattern, neutral ground, minimal accent; motion tokens below.
+   Chart colours (good / mid / worst) validated with the dataviz palette validator,
+   light against #F7F5F0 and dark against #121212. Text pairs all ≥ 4.5:1.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-paper: #faf8f4;
-  --color-paper-2: #f3f0e9;
-  --color-card: #ffffff;
-  --color-ink: #111118;
-  --color-ink-2: #3a3a44;
-  --color-muted: #6b6b76;
-  --color-line: #e4dfd6;
-  --color-accent: #1d4ed8;
-  --color-accent-soft: #e6ecfb;
-  --color-alert: #b91c1c;
-  --color-neutral: #64748b;
-  --color-neutral-soft: #cbd5e1;
-  --color-code: #111118;
+  --color-paper: #f7f5f0;
+  --color-paper-2: #eeebe4;
+  --color-card: #fdfcfa;
+  --color-ink: #14213d;
+  --color-ink-2: #36425c;
+  --color-muted: #5f6880;
+  --color-line: #dcd8ce;
+  --color-accent: #e2583e; /* coral — marks, fills, large type */
+  --color-accent-ink: #b8402a; /* coral for small text on paper (5.1:1) */
+  --color-accent-soft: #fbe1da;
+  --color-good: #2f5fa0;
+  --color-ochre: #d9a428;
+  --color-alert: #e2583e;
+  --color-neutral: #aeb3c0;
+  --color-neutral-soft: #dcd8ce;
+  --color-code: #14213d;
 
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-display: 'Bricolage Grotesque Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-serif: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* motion tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
-:root {
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-leading: 0.95;
-}
-
-[data-theme='midnight'] {
-  --color-paper: #09090b;
-  --color-paper-2: #111114;
-  --color-card: #121216;
-  --color-ink: #fafafa;
-  --color-ink-2: #c9c9d1;
-  --color-muted: #8b8b97;
-  --color-line: #26262d;
-  --color-accent: #3b82f6;
-  --color-accent-soft: #172554;
-  --color-alert: #ef4444;
-  --color-neutral: #71717a;
-  --color-neutral-soft: #3f3f46;
-  --color-code: #000000;
-  --font-display: 'Geist Variable', 'Inter Variable', sans-serif;
-  --font-sans: 'Geist Variable', 'Inter Variable', sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.045em;
-  --display-leading: 0.98;
+.dark {
   color-scheme: dark;
-}
-
-[data-theme='bento'] {
-  --color-paper: #f4f4f2;
-  --color-paper-2: #ebebe8;
-  --color-card: #ffffff;
-  --color-ink: #0a0a0a;
-  --color-ink-2: #3f3f46;
-  --color-muted: #71717a;
-  --color-line: #e2e2de;
-  --color-accent: #ea580c;
-  --color-accent-soft: #ffedd5;
-  --color-alert: #7c3aed;
-  --color-neutral: #78716c;
-  --color-neutral-soft: #d6d3d1;
-  --color-code: #0a0a0a;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.05em;
-  --display-leading: 0.92;
+  --color-paper: #121212;
+  --color-paper-2: #1b1b1b;
+  --color-card: #181818;
+  --color-ink: #edeae4;
+  --color-ink-2: #c4c0b8;
+  --color-muted: #9a968e;
+  --color-line: #2b2a28;
+  --color-accent: #ff7a5c;
+  --color-accent-ink: #ff7a5c;
+  --color-accent-soft: #3a1d15;
+  --color-good: #3f8fe0;
+  --color-ochre: #c47d14;
+  --color-alert: #f05a6e;
+  --color-neutral: #6b6862;
+  --color-neutral-soft: #3a3936;
+  --color-code: #0b0b0b;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    touch-action: manipulation;
   }
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent text-paper;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+  a,
+  button,
+  [role='tab'] {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    letter-spacing: var(--display-tracking);
-    line-height: var(--display-leading);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
   }
-  /* italic serif accent words in every direction (a common 21st.dev / editorial pairing) */
   .display em {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-style: normal;
+    color: var(--color-accent);
   }
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+    @apply font-mono text-[11.5px] uppercase tracking-[0.1em] text-muted;
   }
   .num {
     @apply font-mono tabular-nums;
   }
   .container-x {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
   }
   .link-u {
-    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  .link-u:hover {
+    background-size: 100% 1px;
+  }
+  .rule-2 {
+    border-top: 1px solid var(--color-ink);
+  }
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-2 text-sm text-paper transition-transform focus:translate-y-0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* View-transition theme switch: a circular wipe from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }

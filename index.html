@@ -1,15 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Aniruddha Bane — aspiring data analyst. End-to-end projects in Python, SQL, Excel and Power BI on real public data." />
-    <meta name="theme-color" content="#faf8f4" />
-    <title>Aniruddha Bane — Data Analyst Portfolio</title>
+    <title>Aniruddha Bane — Data Analyst Portfolio | Python, SQL, Power BI</title>
+    <meta
+      name="description"
+      content="Aniruddha Bane, aspiring data analyst in Mumbai. Two end-to-end case studies on real public data — customer retention and delivery experience — built with Python, PostgreSQL, Excel and Power BI."
+    />
+    <meta name="author" content="Aniruddha Bane" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://aniruddha-bane.github.io/" />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aniruddha Bane" />
+    <meta property="og:title" content="Aniruddha Bane — Data Analyst Portfolio" />
+    <meta
+      property="og:description"
+      content="End-to-end analysis on real public data: customer retention for a UK retailer and delivery experience for a Brazilian marketplace."
+    />
+    <meta property="og:url" content="https://aniruddha-bane.github.io/" />
+    <meta property="og:image" content="https://aniruddha-bane.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aniruddha Bane — Data Analyst Portfolio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aniruddha Bane — Data Analyst Portfolio" />
+    <meta name="twitter:description" content="Python, SQL, Excel and Power BI case studies on real public data." />
+    <meta name="twitter:image" content="https://aniruddha-bane.github.io/og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aniruddha Bane",
+        "url": "https://aniruddha-bane.github.io/",
+        "jobTitle": "Aspiring Data Analyst",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+        "knowsAbout": ["Data analysis", "Python", "pandas", "SQL", "PostgreSQL", "Excel", "Power BI", "DAX", "Data visualisation"],
+        "sameAs": ["https://github.com/Aniruddha-Bane"]
+      }
+    </script>
+
+    <!-- Apply the saved or system theme before first paint (no flash). -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui">
+        Aniruddha Bane — aspiring data analyst. Projects:
+        <a href="https://github.com/Aniruddha-Bane/customer-retention-revenue-health">Customer Retention &amp; Revenue Health</a>,
+        <a href="https://github.com/Aniruddha-Bane/marketplace-delivery-experience">Marketplace Delivery Experience</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
