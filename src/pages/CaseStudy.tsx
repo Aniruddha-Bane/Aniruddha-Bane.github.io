@@ -190,7 +190,7 @@ export default function CaseStudy() {
         </div>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {p.hero.map((h) => (
-            <div key={h.label} className="bg-white p-7">
+            <div key={h.label} className="bg-card p-7">
               <div className="num text-3xl tracking-tight sm:text-4xl">{h.value}</div>
               <div className="mt-2 text-sm text-muted">{h.label}</div>
             </div>
@@ -240,14 +240,14 @@ export default function CaseStudy() {
               ))}
             </ul>
             <div className="mt-12 grid gap-6">
-              <figure className="rounded-2xl border border-line bg-white p-6">
+              <figure className="rounded-2xl border border-line bg-card p-6">
                 <figcaption className="mb-5">
                   <div className="display text-2xl">{isRetention ? 'Cohort retention' : 'Average review by delay'}</div>
                   <div className="text-sm text-muted">{isRetention ? 'Share of each cohort buying again, months 1–12' : 'Reviewed orders, by days late'}</div>
                 </figcaption>
                 {isRetention ? <CohortHeatmap /> : <DelayReviewChart />}
               </figure>
-              <figure className="rounded-2xl border border-line bg-white p-6">
+              <figure className="rounded-2xl border border-line bg-card p-6">
                 <figcaption className="mb-5">
                   <div className="display text-2xl">{isRetention ? 'Who holds the revenue' : 'Late-delivery rate by month'}</div>
                   <div className="text-sm text-muted">{isRetention ? 'RFM segments: revenue vs customers' : 'Spikes at Black Friday 2017 and Feb–Mar 2018'}</div>
@@ -259,7 +259,7 @@ export default function CaseStudy() {
 
           <Block id="sql" title="SQL analysis">
             <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{p.sql.summary}</p>
-            <pre className="mt-8 overflow-x-auto rounded-2xl bg-ink p-6 text-[13px] leading-relaxed text-[#e6e4df] [font-variant-ligatures:none]">
+            <pre className="mt-8 overflow-x-auto rounded-2xl bg-code p-6 text-[13px] leading-relaxed text-[#e6e4df] ring-1 ring-line [font-variant-ligatures:none]">
               <code className="font-mono">{p.sql.snippet}</code>
             </pre>
             <p className="mt-3 text-xs text-muted">Excerpt from sql/business_analysis.sql; some output columns trimmed.</p>
@@ -287,7 +287,7 @@ export default function CaseStudy() {
           <Block id="recommendations" title="Recommendations">
             <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {p.recommendations.map((r, i) => (
-                <div key={r.title} className={'bg-paper p-7 transition-colors hover:bg-white ' + (i === p.recommendations.length - 1 && i % 2 === 0 ? 'sm:col-span-2' : '')}>
+                <div key={r.title} className={'bg-paper p-7 transition-colors hover:bg-card ' + (i === p.recommendations.length - 1 && i % 2 === 0 ? 'sm:col-span-2' : '')}>
                   <div className="num text-xs text-accent">R{i + 1}</div>
                   <h3 className="display mt-2 text-3xl">{r.title}</h3>
                   <p className="mt-3 leading-relaxed text-ink-2">{r.body}</p>

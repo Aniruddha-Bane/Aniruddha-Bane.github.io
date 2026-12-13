@@ -1,80 +1,12 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { motion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CohortHeatmap, DelayReviewChart } from '../components/Charts'
+import { HeroBento, HeroEditorial, HeroMidnight } from '../components/Heroes'
+import { useTheme } from '../theme'
 import { Button, Chip, GithubIcon, Reveal, SectionHead } from '../components/ui'
 import { learning, profile, projects, skills, type Project } from '../content'
-
-// Real, countable facts about the work itself (see the repositories).
-const facts = [
-  { value: '1,067,371', label: 'invoice lines cleaned' },
-  { value: '96,203', label: 'delivered orders analysed' },
-  { value: '61', label: 'DAX measures, checked against Python' },
-  { value: '2', label: 'end-to-end projects' },
-]
-
-function Hero() {
-  const reduce = useReducedMotion()
-  const line = (i: number) => ({
-    initial: reduce ? false : { opacity: 0, y: '0.4em' },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] as const },
-  })
-  return (
-    <section className="container-x pt-36 pb-20 sm:pt-44">
-      <motion.div {...line(0)} className="eyebrow mb-8 flex items-center gap-3">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-        {profile.role} · {profile.location}
-      </motion.div>
-      <h1 className="display max-w-[14ch] text-[clamp(3.4rem,9vw,8.5rem)]">
-        <motion.span {...line(1)} className="block">
-          I turn messy
-        </motion.span>
-        <motion.span {...line(2)} className="block">
-          business data
-        </motion.span>
-        <motion.span {...line(3)} className="block">
-          into <em className="text-accent">decisions.</em>
-        </motion.span>
-      </h1>
-      <motion.div {...line(4)} className="mt-10 grid gap-10 md:grid-cols-12">
-        <p className="text-lg leading-relaxed text-ink-2 md:col-span-6">
-          I’m Aniruddha, a Computer Engineering student and Data Science intern. I take a real dataset, find the question a manager actually needs
-          answered, and work through it end to end — cleaning in Python, analysis in SQL, models in Excel and dashboards in Power BI — checking every
-          number along the way.
-        </p>
-        <div className="flex flex-wrap items-start gap-3 md:col-span-6 md:justify-end">
-          <Button href="#work">Explore projects</Button>
-          <Button href={profile.github} variant="ghost" external>
-            GitHub
-          </Button>
-          {profile.linkedin && (
-            <Button href={profile.linkedin} variant="ghost" external>
-              LinkedIn
-            </Button>
-          )}
-          {profile.resume && (
-            <Button href={profile.resume} variant="ghost" external>
-              Resume
-            </Button>
-          )}
-        </div>
-      </motion.div>
-      <motion.dl {...line(5)} className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
-        {facts.map((f, i) => (
-          <div key={f.label} className={'py-6 pr-4 ' + (i ? 'md:border-l md:border-line md:pl-6' : '')}>
-            <dt className="num text-3xl tracking-tight sm:text-4xl">{f.value}</dt>
-            <dd className="mt-1 text-sm text-muted">{f.label}</dd>
-          </div>
-        ))}
-      </motion.dl>
-      <a href="#work" className="eyebrow mt-10 inline-flex items-center gap-2 hover:text-ink">
-        <ArrowDown size={14} className="animate-bounce" /> Selected work
-      </a>
-    </section>
-  )
-}
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   return (
@@ -151,7 +83,7 @@ function ChartShowcase() {
   const t = tabs[active]
   return (
     <Reveal>
-      <div className="rounded-3xl border border-line bg-white p-6 sm:p-10">
+      <div className="rounded-3xl border border-line bg-card p-6 sm:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="eyebrow">Interactive · built from the project tables</div>
           <div className="flex rounded-full border border-line p-1" role="tablist">
@@ -179,6 +111,8 @@ function ChartShowcase() {
 }
 
 export default function Home() {
+  const { theme } = useTheme()
+  const Hero = theme === 'midnight' ? HeroMidnight : theme === 'bento' ? HeroBento : HeroEditorial
   return (
     <main>
       <Hero />
@@ -229,7 +163,7 @@ export default function Home() {
         </SectionHead>
         <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((s, i) => (
-            <Reveal key={s.name} delay={i * 0.04} className="bg-paper p-7 transition-colors duration-300 hover:bg-white">
+            <Reveal key={s.name} delay={i * 0.04} className="bg-paper p-7 transition-colors duration-300 hover:bg-card">
               <div>
                 <h3 className="display text-3xl">{s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.evidence}</p>

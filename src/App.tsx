@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { Footer, Nav, ScrollManager } from './components/Layout'
 import CaseStudy from './pages/CaseStudy'
 import Home from './pages/Home'
+import { DesignSwitcher } from './theme'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
+      <DesignSwitcher />
     </>
   )
 }

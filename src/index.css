@@ -1,21 +1,76 @@
 @import 'tailwindcss';
 
-/* Design tokens: warm paper + ink, one cobalt accent (shared with the Power BI dashboards) */
+/* Design tokens. Three directions share one structure; each overrides these variables.
+   A "editorial"  — warm paper + ink, thin serif headlines (Refero editorial portfolios)
+   B "midnight"   — dark, product-style hero with one soft glow (21st.dev heroes)
+   C "bento"      — Swiss grotesk + bento grid of live tiles (UI UX Pro Max: bento / Swiss) */
 @theme {
   --color-paper: #faf8f4;
   --color-paper-2: #f3f0e9;
+  --color-card: #ffffff;
   --color-ink: #111118;
   --color-ink-2: #3a3a44;
   --color-muted: #6b6b76;
   --color-line: #e4dfd6;
   --color-accent: #1d4ed8;
   --color-accent-soft: #e6ecfb;
-  --color-amber: #d97706;
   --color-alert: #b91c1c;
+  --color-neutral: #64748b;
+  --color-neutral-soft: #cbd5e1;
+  --color-code: #111118;
 
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+}
+
+:root {
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 0.95;
+}
+
+[data-theme='midnight'] {
+  --color-paper: #09090b;
+  --color-paper-2: #111114;
+  --color-card: #121216;
+  --color-ink: #fafafa;
+  --color-ink-2: #c9c9d1;
+  --color-muted: #8b8b97;
+  --color-line: #26262d;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #172554;
+  --color-alert: #ef4444;
+  --color-neutral: #71717a;
+  --color-neutral-soft: #3f3f46;
+  --color-code: #000000;
+  --font-display: 'Geist Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Geist Variable', 'Inter Variable', sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.045em;
+  --display-leading: 0.98;
+  color-scheme: dark;
+}
+
+[data-theme='bento'] {
+  --color-paper: #f4f4f2;
+  --color-paper-2: #ebebe8;
+  --color-card: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #3f3f46;
+  --color-muted: #71717a;
+  --color-line: #e2e2de;
+  --color-accent: #ea580c;
+  --color-accent-soft: #ffedd5;
+  --color-alert: #7c3aed;
+  --color-neutral: #78716c;
+  --color-neutral-soft: #d6d3d1;
+  --color-code: #0a0a0a;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.05em;
+  --display-leading: 0.92;
 }
 
 @layer base {
@@ -25,7 +80,6 @@
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01';
   }
   ::selection {
     @apply bg-accent text-white;
@@ -37,7 +91,16 @@
 
 @layer components {
   .display {
-    @apply font-serif font-normal tracking-[-0.02em] leading-[0.95];
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+  }
+  /* italic serif accent words in every direction (a common 21st.dev / editorial pairing) */
+  .display em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
   .eyebrow {
     @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;

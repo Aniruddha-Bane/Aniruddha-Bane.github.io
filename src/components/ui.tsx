@@ -37,10 +37,10 @@ type BtnProps = { href?: string; to?: string; children: ReactNode; variant?: 'so
 
 export function Button({ href, to, children, variant = 'solid', external }: BtnProps) {
   const cls =
-    'group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ' +
+    'group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ' +
     (variant === 'solid'
       ? 'bg-ink text-paper hover:bg-accent'
-      : 'border border-line text-ink hover:border-ink hover:bg-white')
+      : 'border border-line text-ink hover:border-ink hover:bg-card')
   const icon = <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
   if (to)
     return (
@@ -58,7 +58,7 @@ export function Button({ href, to, children, variant = 'solid', external }: BtnP
 }
 
 export function Chip({ children }: { children: ReactNode }) {
-  return <span className="rounded-full border border-line bg-white/60 px-3 py-1 font-mono text-[11px] text-ink-2">{children}</span>
+  return <span className="rounded-full border border-line bg-card/60 px-3 py-1 font-mono text-[11px] text-ink-2">{children}</span>
 }
 
 export function GithubIcon({ size = 16 }: { size?: number }) {
