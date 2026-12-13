@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* Design tokens: warm paper + ink, one cobalt accent (shared with the Power BI dashboards) */
+@theme {
+  --color-paper: #faf8f4;
+  --color-paper-2: #f3f0e9;
+  --color-ink: #111118;
+  --color-ink-2: #3a3a44;
+  --color-muted: #6b6b76;
+  --color-line: #e4dfd6;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #e6ecfb;
+  --color-amber: #d97706;
+  --color-alert: #b91c1c;
+
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    @apply bg-accent text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-serif font-normal tracking-[-0.02em] leading-[0.95];
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .link-u {
+    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
