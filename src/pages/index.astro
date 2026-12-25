@@ -1,0 +1,38 @@
+---
+import About from '../components/home/About.astro'
+import Builds from '../components/home/Builds.astro'
+import Close from '../components/home/Close.astro'
+import Delivery from '../components/home/Delivery.astro'
+import Hero from '../components/home/Hero.astro'
+import Retention from '../components/home/Retention.astro'
+import TheCheck from '../components/home/TheCheck.astro'
+import Toolkit from '../components/home/Toolkit.astro'
+import { profile } from '../content/profile.ts'
+import Page from '../layouts/Page.astro'
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: 'https://aniruddha-bane.github.io/',
+  jobTitle: 'Aspiring Data Analyst',
+  address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'IN' },
+  knowsAbout: ['Data analysis', 'SQL', 'PostgreSQL', 'Python', 'pandas', 'Power BI', 'DAX'],
+  sameAs: [profile.github],
+}
+---
+
+<Page
+  title="Aniruddha Bane, data analyst in training, Mumbai"
+  description="Two complete data analysis projects in SQL, Python and Power BI, by an analyst who checks every important number in a second tool."
+  jsonLd={person}
+>
+  <Hero />
+  <TheCheck />
+  <Retention />
+  <Delivery />
+  <Toolkit />
+  <About />
+  <Builds />
+  <Close />
+</Page>

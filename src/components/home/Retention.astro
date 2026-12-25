@@ -1,0 +1,203 @@
+---
+import Me from '../ui/Me.astro'
+import People from '../ui/People.astro'
+
+const crowd = (count: number) => Array.from({ length: count }, (_, i) => ({ look: (i * 7) % 3 === 0 ? 'b' : 'a', tone: (i * 5) % 4 }))
+---
+
+<section id="work" class="retention" aria-labelledby="retention-title">
+  <People />
+  <h2 id="retention-title">24 in every 100 customers bring in 80% of the revenue.</h2>
+
+  <div class="labels" aria-hidden="true"><p>24 customers<br />80% of revenue</p><p>76 others<br />20%</p></div>
+  <div class="share" role="img" aria-label="A bar as wide as all revenue. 24 customers fill 80% of it. The other 76 share the last 20%.">
+    <div class="few">{crowd(24).map((p) => <svg class={`tone-${p.tone}`}><use href={`#person-${p.look}`} /></svg>)}</div>
+    <div class="many">{crowd(76).map((p) => <svg class={`tone-${p.tone}`}><use href={`#person-${p.look}`} /></svg>)}</div>
+  </div>
+
+  <div class="story">
+    <Me
+      class="me"
+      name="retention-bags"
+      sizes="(min-width: 64rem) 45vw, 22rem"
+      alt="Aniruddha walking with three pink shopping bags"
+    />
+    <div class="text">
+      <h3>983 customers have stopped buying.</h3>
+      <p>
+        They spent £518,035 in the last year of the data. I found out who they are, what they’re worth, and which 50
+        accounts to win back first.
+      </p>
+      <p class="about">1,067,371 invoice lines from a UK online retailer. Python, PostgreSQL and Power BI.</p>
+      <a class="pill pill-ink" href="/projects/customer-retention/">Read the retention study</a>
+    </div>
+    <a class="report" href="/projects/customer-retention/#report" aria-label="See the Power BI report for the retention study">
+      <img
+        src="/projects/retention/2_retention.webp"
+        width="1338"
+        height="757"
+        loading="lazy"
+        alt="Power BI page showing how many customers from each month came back"
+      />
+    </a>
+  </div>
+</section>
+
+<style>
+  .retention {
+    padding: clamp(5rem, 10vw, 9rem) 0 clamp(4rem, 8vw, 8rem);
+    overflow: clip;
+  }
+  h2 {
+    max-width: 10.5em;
+    margin-inline: var(--gutter);
+    font-size: clamp(3.6rem, 9.4vw, 10.5rem);
+    line-height: 0.76;
+  }
+  .share {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 2px;
+  }
+  .few,
+  .many {
+    display: grid;
+    align-content: space-between;
+    padding: clamp(0.5rem, 1.6vw, 1.75rem);
+  }
+  .few {
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--color-cobalt);
+  }
+  .many {
+    grid-template-columns: repeat(4, 1fr);
+    padding: clamp(0.35rem, 1vw, 1rem);
+    background: var(--color-ink);
+  }
+  .share svg {
+    width: 100%;
+    aspect-ratio: 100 / 134;
+    --hair: var(--color-ink);
+    --skin: var(--color-mist);
+    --top: var(--color-mist);
+    --legs: #b8c2fa;
+  }
+  .many svg {
+    --hair: #56618f;
+  }
+  .share .tone-1 {
+    --top: #b8c2fa;
+    --legs: var(--color-mist);
+  }
+  .share .tone-2 {
+    --top: #8593f2;
+    --legs: var(--color-mist);
+  }
+  .labels {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: 0.7rem;
+    font-weight: 650;
+    line-height: 1.25;
+    align-items: end;
+  }
+  .labels p:first-child {
+    padding-left: var(--gutter);
+  }
+  .story {
+    display: grid;
+    gap: 2.5rem;
+    margin: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+  }
+  .me {
+    width: min(70%, 22rem);
+    height: auto;
+    justify-self: center;
+  }
+  h3 {
+    font-size: clamp(2.7rem, 4.6vw, 4.8rem);
+    line-height: 0.82;
+  }
+  .text p {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+    font-size: 1.2rem;
+  }
+  .text .about {
+    margin-top: 0.8rem;
+    font-size: 1.0625rem;
+  }
+  .pill {
+    margin-top: 1.8rem;
+  }
+  .report {
+    display: block;
+    overflow: hidden;
+    outline-offset: 6px;
+  }
+  .report img {
+    width: 100%;
+    height: auto;
+    transition: scale 0.6s var(--ease-quick);
+  }
+  .report:hover img {
+    scale: 1.03;
+  }
+  /* The crowd walks in as the bar scrolls into view: the big spenders from the left, the rest from the right. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .share {
+        view-timeline: --bar;
+        overflow: clip;
+      }
+      .share svg {
+        animation: walk-in linear both;
+        animation-range: entry 5% entry 95%;
+      }
+      .few svg:nth-child(3n + 1) {
+        animation-range: entry 0% entry 70%;
+      }
+      .few svg:nth-child(3n + 2) {
+        animation-range: entry 15% entry 90%;
+      }
+      /* Kept apart from `animation`: the CSS minifier would join them into a form browsers reject. */
+      .few svg {
+        --from: -90vw;
+        animation-timeline: --bar;
+      }
+      .many svg {
+        --from: 24vw;
+        animation-timeline: --bar;
+      }
+    }
+  }
+  @keyframes walk-in {
+    from {
+      translate: var(--from) 0;
+    }
+  }
+  @media (min-width: 48rem) {
+    .few {
+      grid-template-columns: repeat(8, 1fr);
+    }
+    .many {
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .story {
+      grid-template-columns: 4fr 8fr;
+      gap: 3rem clamp(2rem, 5vw, 6rem);
+    }
+    .me {
+      grid-row: span 2;
+      width: 142%;
+      max-width: none;
+      margin: -6rem 0 0 -24%;
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
+  }
+</style>

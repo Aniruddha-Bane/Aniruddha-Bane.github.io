@@ -1,0 +1,72 @@
+---
+import Me from '../ui/Me.astro'
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="text">
+    <h2 id="about-title">Hi, I’m Aniruddha.</h2>
+    <p class="lead">
+      I’m a third-year Computer Engineering student in Mumbai and a data science intern, working towards a data analyst
+      role.
+    </p>
+    <p>
+      I study at Vidya Prasarak Mandal College of Engineering, University of Mumbai, with a CGPA of 9.32 out of 10. I learn
+      by finishing whole projects on public data: the question, the cleaning, the SQL, the report and the recommendation.
+    </p>
+    <p>Next, I’m learning statistics for analysts and A/B test design.</p>
+  </div>
+  <Me
+    name="about-desk"
+    sizes="(min-width: 60rem) 60vw, 100vw"
+    width={1448}
+    height={1086}
+    alt="Aniruddha at a desk with a laptop, a mug and a magnifying glass"
+  />
+</section>
+
+<style>
+  .about {
+    display: grid;
+    padding: clamp(5rem, 9vw, 8rem) var(--gutter) 0;
+    background: var(--color-cobalt);
+    color: var(--color-mist);
+    overflow: hidden;
+  }
+  h2 {
+    font-size: clamp(4.2rem, 10vw, 11rem);
+    line-height: 0.74;
+  }
+  p {
+    max-width: 35rem;
+    margin-top: 1.1rem;
+  }
+  .lead {
+    margin-top: 2rem;
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  img {
+    width: calc(100% + var(--gutter) * 2);
+    max-width: none;
+    height: auto;
+    margin: 2.5rem calc(var(--gutter) * -1) 0;
+  }
+  @media (min-width: 60rem) {
+    .about {
+      grid-template-columns: 5fr 7fr;
+      gap: 2rem;
+      align-items: end;
+    }
+    .text {
+      padding-bottom: clamp(4rem, 8vw, 8rem);
+    }
+    h2 {
+      margin-right: -1em;
+    }
+    img {
+      width: calc(100% + var(--gutter) * 0.5);
+      margin: 0;
+    }
+  }
+</style>

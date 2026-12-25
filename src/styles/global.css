@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource-variable/darker-grotesque/index.css';
+
+@theme {
+  --color-*: initial;
+  --color-cobalt: #1d35e0;
+  --color-mist: #edf0f7;
+  --color-ink: #0a0f2c;
+  --color-yellow: #ffd21f;
+  --color-pink: #ff8fb1;
+  --font-display: 'Darker Grotesque Variable', 'Arial Black', sans-serif;
+  --font-text: 'Instrument Sans Variable', Arial, sans-serif;
+  --ease-quick: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1.25rem, 3.6vw, 4rem);
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font: 500 1.0625rem/1.5 var(--font-text);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 99px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: scale 0.35s var(--ease-spring), background-color 0.2s;
+  }
+  .pill:hover {
+    scale: 1.05;
+  }
+  .pill:active {
+    scale: 0.97;
+  }
+  .pill-yellow {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+  .pill-yellow:hover {
+    background: #ffe06a;
+  }
+  .pill-ink {
+    background: var(--color-ink);
+    color: var(--color-mist);
+  }
+  .pill-line {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Keeps the first load light: sections below the first screens wait until the browser is idle. */
+.stagger main > section:nth-of-type(n + 2):not([data-check], [data-laid-out]) {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1100px;
+}

@@ -1,0 +1,469 @@
+---
+import Me from '../../components/ui/Me.astro'
+import Charts from '../../components/case/Charts.astro'
+import { projects, type Project } from '../../content/projects.ts'
+import { cleaningRows } from '../../data/cleaning.ts'
+import Page from '../../layouts/Page.astro'
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }))
+}
+interface Props {
+  project: Project
+  next: Project
+}
+const { project, next } = Astro.props
+
+const looks: Record<string, { title: string; tone: string; image: string; alt: string }> = {
+  'customer-retention': {
+    title: 'Who stopped buying, and who to win back?',
+    tone: 'cobalt',
+    image: 'retention-bags',
+    alt: 'Aniruddha walking with three pink shopping bags',
+  },
+  'delivery-experience': {
+    title: 'What does a late parcel really cost?',
+    tone: 'pink',
+    image: 'delivery-parcel',
+    alt: 'Aniruddha hurrying with a late parcel',
+  },
+}
+const look = looks[project.slug]
+const nextLook = looks[next.slug]
+const ledger = cleaningRows[project.slug]
+if (!look || !nextLook || !ledger) throw new Error(`Missing page details for ${project.slug}`)
+
+const number = (value: number) => value.toLocaleString('en-GB')
+const largest = Math.max(...ledger.steps.map((s) => s.rows))
+// These rows are already in the ledger above the list.
+const counted = new Set(['Sheet overlap', 'Window', 'Not delivered', 'Validation'])
+const contents = [
+  ['findings', 'Findings'],
+  ['cleaning', 'Cleaning'],
+  ['sql', 'SQL'],
+  ['report', 'Power BI report'],
+  ['actions', 'Recommendations'],
+  ['limits', 'Limits'],
+]
+---
+
+<Page
+  title={`${project.title}, a case study by Aniruddha Bane`}
+  description={project.short}
+  bar={look.tone === 'pink' ? 'dark' : 'light'}
+  image={`/og-${project.slug}.png`}
+  imageAlt={look.title}
+>
+  <header class={`top ${look.tone}`}>
+    <div>
+      <h1>{look.title}</h1>
+      <p class="lead">{project.short}</p>
+      <p>For the {project.stakeholder}.</p>
+      <a class:list={['pill', look.tone === 'pink' ? 'pill-ink' : 'pill-yellow']} href={project.repo}>See the code on GitHub</a>
+    </div>
+    <Me name={look.image} sizes="(min-width: 60rem) 42vw, 24rem" alt={look.alt} first />
+  </header>
+
+  <section class="answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">The short answer</h2>
+    <ul>{project.hero.map((h) => <li><b>{h.value.startsWith('£') ? <><span class="pound">£</span>{h.value.slice(1)}</> : h.value}</b><span>{h.label}</span></li>)}</ul>
+    <nav aria-label="On this page">{contents.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+  </section>
+
+  <section id="findings" class="part" aria-labelledby="findings-title">
+    <h2 id="findings-title">What I found</h2>
+    <Charts slug={project.slug} />
+    <ul class="list">{project.findings.map((f) => <li><h3>{f.title}</h3><p>{f.body}</p></li>)}</ul>
+  </section>
+
+  <section id="cleaning" class="part cleaning" aria-labelledby="cleaning-title">
+    <div>
+      <h2 id="cleaning-title">How I cleaned the data</h2>
+      <p class="lead">
+        <a href={project.dataset.url}>{project.dataset.name}</a>, from {project.dataset.source} ({project.dataset.licence}).
+      </p>
+      <p>I log every removed row, so anyone can check what went and why.</p>
+    </div>
+    <table>
+      <caption class="sr-only">Rows removed while cleaning</caption>
+      <thead class="sr-only"><tr><th scope="col">Step</th><th scope="col">Rows</th></tr></thead>
+      <tbody>
+        <tr class="total"><th scope="row">Raw {ledger.unit}</th><td>{number(ledger.start)}</td></tr>
+        {
+          ledger.steps.map((s) => (
+            <tr>
+              <th scope="row">
+                <b>{s.name}</b> <span>{s.why}</span>
+                <i style={`width:${Math.max((s.rows / largest) * 100, 0.5)}%`} />
+              </th>
+              <td>−{number(s.rows)}</td>
+            </tr>
+          ))
+        }
+        <tr class="total"><th scope="row">Clean {ledger.unit}</th><td>{number(ledger.end)}</td></tr>
+      </tbody>
+    </table>
+    <ul class="list wide">
+      {project.cleaning.filter((c) => !counted.has(c.step)).map((c) => <li><h3>{c.step}</h3><p>{c.detail}</p></li>)}
+    </ul>
+  </section>
+
+  <section id="sql" class="part ink" aria-labelledby="sql-title">
+    <div class="split">
+      <h2 id="sql-title">Checked again in SQL</h2>
+      <p class="lead">{project.sql.summary}</p>
+    </div>
+    <pre tabindex="0"><code>{project.sql.snippet}</code></pre>
+    <p>From sql/business_analysis.sql. Some output columns are left out here.</p>
+  </section>
+
+  <section id="report" class="part ink report" aria-labelledby="report-title">
+    <div class="split">
+      <h2 id="report-title">The Power BI report</h2>
+      <p class="lead">{project.dashboard.summary}</p>
+    </div>
+    <ul class="pages" tabindex="0" aria-label="Report pages, scroll sideways">
+      {
+        project.dashboard.shots.map((shot) => (
+          <li>
+            <a href={shot.src} aria-label={`Open full size: ${shot.caption}`}><img src={shot.src} width="1338" height="757" loading="lazy" alt="" /></a>
+            <p>{shot.caption}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="actions" class="part yellow" aria-labelledby="actions-title">
+    <h2 id="actions-title">What I’d do next</h2>
+    <ol>{project.recommendations.map((r) => <li><h3>{r.title}</h3><p>{r.body}</p></li>)}</ol>
+    <p>These effects are estimates with their assumptions stated, not forecasts. Each idea needs a controlled test first.</p>
+  </section>
+
+  <section id="limits" class="part limits" aria-labelledby="limits-title">
+    <div>
+      <h2 id="limits-title">What this can’t tell you</h2>
+      <ul>{project.limitations.map((l) => <li>{l}</li>)}</ul>
+    </div>
+    <div>
+      <h2>Fair questions</h2>
+      {
+        project.faqs.map((f) => (
+          <details name="questions">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <a class={`next ${nextLook.tone}`} href={`/projects/${next.slug}/`}>
+    <span><small>Next study</small><strong>{nextLook.title}</strong></span>
+    <Me name={nextLook.image} sizes="(min-width: 60rem) 42vw, 24rem" alt="" />
+  </a>
+</Page>
+
+<style>
+  .cobalt {
+    background: var(--color-cobalt);
+    color: var(--color-mist);
+  }
+  .pink {
+    background: var(--color-pink);
+  }
+  .top,
+  .next {
+    display: grid;
+    padding: 7rem var(--gutter) 0;
+    overflow: hidden;
+  }
+  h1,
+  .next strong {
+    display: block;
+    max-width: 7em;
+    font: 900 clamp(3.9rem, 10vw, 11.5rem) / 0.75 var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .top p {
+    max-width: 34rem;
+    margin-top: 0.9rem;
+  }
+  .lead {
+    font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.32;
+  }
+  .top .lead {
+    margin-top: 2rem;
+  }
+  .top .pill {
+    margin-top: 1.6rem;
+  }
+  .top img,
+  .next img {
+    width: min(80%, 24rem);
+    height: auto;
+    margin: 2rem auto -14%;
+  }
+  h2 {
+    font-size: clamp(3rem, 6.4vw, 7rem);
+    line-height: 0.79;
+  }
+  .answer,
+  .part {
+    padding: clamp(4.5rem, 8vw, 8rem) var(--gutter);
+  }
+  .answer {
+    padding-bottom: 0;
+  }
+  .answer ul {
+    margin-top: 1.5rem;
+  }
+  .answer li {
+    display: grid;
+    align-items: center;
+    gap: 0.2rem 2.5rem;
+    padding: 0.4rem 0 1.4rem;
+    border-bottom: 3px solid var(--color-ink);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .answer b {
+    font: 900 clamp(6rem, 15vw, 16rem) / 0.86 var(--font-display);
+    letter-spacing: -0.055em;
+    font-variant-numeric: lining-nums;
+  }
+  /* The display font leaves a wide gap after the pound sign. */
+  .pound {
+    margin-right: -0.09em;
+  }
+  .answer li > span {
+    max-width: 24rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.6rem;
+    margin-top: 1.4rem;
+  }
+  nav a,
+  .lead a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+  nav a {
+    padding-block: 0.5rem;
+    font-weight: 600;
+  }
+  .list {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .list li,
+  ol li {
+    display: grid;
+    gap: 0.6rem 3rem;
+    padding: 1.4rem 0 1.6rem;
+    border-top: 2px solid currentColor;
+  }
+  .list h3,
+  ol h3 {
+    font-size: clamp(1.8rem, 2.7vw, 2.7rem);
+    line-height: 0.92;
+  }
+  .list p,
+  ol p {
+    max-width: 38rem;
+  }
+  .cleaning {
+    padding-top: 0;
+  }
+  .cleaning > div p {
+    max-width: 32rem;
+    margin-top: 1.2rem;
+  }
+  table {
+    width: 100%;
+    margin-top: 2rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  tr {
+    border-top: 1px solid var(--color-ink);
+    vertical-align: top;
+  }
+  tr.total {
+    border-top-width: 3px;
+  }
+  tbody th {
+    padding: 0.8rem 1.5rem 0.8rem 0;
+    font-weight: 500;
+  }
+  th span {
+    display: block;
+  }
+  th i {
+    display: block;
+    height: 0.6rem;
+    margin-top: 0.5rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-cobalt);
+  }
+  tbody td {
+    padding: 0.5rem 0;
+    font: 900 clamp(1.7rem, 2.6vw, 2.6rem) / 1 var(--font-display);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ink {
+    background: var(--color-ink);
+    color: var(--color-mist);
+  }
+  .report {
+    padding-top: 0;
+  }
+  .split {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  .split p {
+    max-width: 40rem;
+  }
+  pre {
+    margin: 2.5rem 0 0.9rem;
+    padding: clamp(1.1rem, 3vw, 3rem);
+    overflow-x: auto;
+    background: var(--color-cobalt);
+    font: 500 clamp(0.82rem, 1.2vw, 1.1rem) / 1.6 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+  .pages {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: 2.5rem calc(var(--gutter) * -1) 0;
+    padding: 0.5rem var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+  .pages li {
+    flex: 0 0 min(86%, 62rem);
+    scroll-snap-align: start;
+  }
+  .pages img {
+    width: 100%;
+    height: auto;
+  }
+  .pages p {
+    margin-top: 0.7rem;
+  }
+  .yellow {
+    background: var(--color-yellow);
+  }
+  ol {
+    margin: 2rem 0 1.5rem;
+    border-bottom: 2px solid;
+  }
+  .limits {
+    display: grid;
+    gap: 4rem;
+  }
+  .limits h2 {
+    font-size: clamp(2.7rem, 4.6vw, 5rem);
+  }
+  .limits ul {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+    padding-left: 1.2rem;
+    list-style: square;
+  }
+  .limits li {
+    margin-top: 0.6rem;
+  }
+  details {
+    border-bottom: 2px solid var(--color-ink);
+  }
+  details:first-of-type {
+    margin-top: 1rem;
+  }
+  summary {
+    padding: 1rem 0;
+    font-weight: 650;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  details p {
+    max-width: 38rem;
+    padding-bottom: 1.3rem;
+  }
+  .next {
+    padding-top: clamp(4rem, 7vw, 7rem);
+  }
+  .next small {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+  }
+  .next strong {
+    font-size: clamp(3.4rem, 7.6vw, 8.6rem);
+  }
+  .next img {
+    transition: translate 0.6s var(--ease-spring);
+  }
+  .next:hover img {
+    translate: 0 -4%;
+  }
+  .next:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (min-width: 60rem) {
+    .top,
+    .next {
+      grid-template-columns: 8fr 4fr;
+      align-items: end;
+    }
+    .top > div {
+      padding-bottom: clamp(3rem, 6vw, 6rem);
+    }
+    .next > span {
+      padding-bottom: clamp(4rem, 7vw, 7rem);
+    }
+    .top img,
+    .next img {
+      width: 128%;
+      margin: 0 0 -26% -22%;
+    }
+    .answer li {
+      grid-template-columns: minmax(0, 7fr) 5fr;
+      padding-bottom: 1rem;
+    }
+    .list li,
+    ol li {
+      grid-template-columns: 5fr 7fr;
+    }
+    .cleaning {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 0 3rem;
+    }
+    .cleaning table {
+      margin-top: 0;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+    .split {
+      grid-template-columns: 5fr 7fr;
+      align-items: end;
+    }
+    .limits {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

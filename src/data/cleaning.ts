@@ -7,7 +7,7 @@ export const cleaningRows: Record<string, RowLedger> = {
     start: 1067371,
     end: 1021268,
     steps: [
-      { name: 'Repeated sheet', rows: 22523, why: 'Two Excel sheets both held 1 to 9 December 2010' },
+      { name: 'Repeated sheet', rows: 22523, why: 'Both source sheets held 1 to 9 December 2010' },
       { name: 'Duplicate lines', rows: 11812, why: 'Same invoice, product, quantity, price, time and customer' },
       { name: 'Not a product', rows: 5795, why: 'Postage, fees, adjustments and vouchers, saved separately' },
       { name: 'Stock write-offs', rows: 3391, why: 'Inventory changes with no price and no customer' },

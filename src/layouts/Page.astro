@@ -1,0 +1,93 @@
+---
+import displayFont from '@fontsource-variable/darker-grotesque/files/darker-grotesque-latin-wght-normal.woff2?url'
+import '../styles/global.css'
+import Footer from '../components/ui/Footer.astro'
+import Header from '../components/ui/Header.astro'
+
+interface Props {
+  title: string
+  description: string
+  /** Header text colour on the first section. */
+  bar?: 'light' | 'dark'
+  image?: string
+  imageAlt?: string
+  jsonLd?: Record<string, unknown>
+}
+const {
+  title,
+  description,
+  bar = 'light',
+  image = '/og.png',
+  imageAlt = 'One of these 984 customers doesn’t belong. Aniruddha Bane, data analyst in training.',
+  jsonLd,
+} = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add('js')
+      // On a fresh visit, sections further down are laid out one by one after the page loads. See global.css.
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.documentElement.classList.add('stagger')
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="theme-color" content="#1d35e0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={displayFont} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header tone={bar} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      const waiting = [...document.querySelectorAll('main > section:nth-of-type(n + 2)')]
+      const idle = (task: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(task, { timeout: 400 }) : setTimeout(task, 30))
+      const finish = () => document.documentElement.classList.remove('stagger')
+      const next = () => {
+        waiting.shift()?.setAttribute('data-laid-out', '')
+        if (waiting.length) idle(next)
+        else finish()
+      }
+      // A link to a section needs every height above it to be final before the page scrolls.
+      addEventListener('click', (event) => event.target instanceof Element && event.target.closest('a[href*="#"]') && finish(), { capture: true })
+      if (document.readyState === 'complete') idle(next)
+      else addEventListener('load', () => idle(next), { once: true })
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    z-index: 60;
+    left: 1rem;
+    top: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    padding: 0.8rem 1.2rem;
+    background: var(--color-ink);
+    color: var(--color-mist);
+  }
+  .skip:focus {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>

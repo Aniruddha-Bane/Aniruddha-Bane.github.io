@@ -1,0 +1,335 @@
+---
+import data from '../../data/charts.json'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const month = (value: string) => `${MONTHS[Number(value.slice(5, 7)) - 1]} ${value.slice(0, 4)}`
+const percent = (value: number, digits = 0) => `${(value * 100).toFixed(digits)}%`
+
+const delays = ['On time', '1 to 3 days late', '4 to 7 days late', '8 or more days late']
+const months = data.deliveryMonthly
+const peaks = new Map([['2017-11', 'Black Friday'], ['2018-03', 'Worst month']])
+
+const later = data.cohorts.months.filter((m) => m > 0)
+const cohorts = data.cohorts.rows.filter((row) => row.values.some((v, m) => m > 0 && v != null))
+// Six steps of one blue. The gap between 50 and 80 keeps every label readable.
+const STEPS = [6, 18, 32, 48, 80, 100]
+const step = (value: number) => STEPS[Math.min(Math.floor(value / 0.085), 5)] ?? 100
+---
+
+{
+  slug === 'customer-retention' && (
+    <>
+      <figure>
+        <figcaption>
+          <h3>A quarter of customers bring in 70% of customer revenue.</h3>
+          <p>Customers grouped by how recently, how often and how much they buy.</p>
+        </figcaption>
+        <p class="legend"><span class="revenue">Share of revenue</span><span class="customers">Share of customers</span></p>
+        <ul class="segments">
+          {data.segments.map((s) => (
+            <li>
+              <b>{s.segment}</b>
+              <span class="bar revenue" style={`--v:${s.revenueShare / 0.7}`}>{percent(s.revenueShare, 1)}<span class="sr-only"> of revenue</span></span>
+              <span class="bar customers" style={`--v:${s.customerShare / 0.7}`}>{percent(s.customerShare, 1)}<span class="sr-only"> of customers</span></span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+      <figure>
+        <figcaption>
+          <h3>Most new customers don’t come back the next month.</h3>
+          <p>Each row is a group of customers by the month they first bought. The numbers show the percentage who bought again that many months later.</p>
+        </figcaption>
+        <div class="scroll" tabindex="0" role="group" aria-label="Cohort table, scrolls sideways on small screens">
+          <table class="cohorts">
+            <thead><tr><th scope="col">First order</th>{later.map((m) => <th scope="col"><span class="sr-only">Month </span>{m}</th>)}</tr></thead>
+            <tbody>
+              {cohorts.map((row) => (
+                <tr>
+                  <th scope="row">{month(row.cohort)}</th>
+                  {later.map((m) => {
+                    const value = row.values[m]
+                    return value == null ? <td /> : <td class:list={{ deep: step(value) >= 80 }} style={`--mix:${step(value)}%`}>{Math.round(value * 100)}</td>
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    </>
+  )
+}
+
+{
+  slug === 'delivery-experience' && (
+    <>
+      <figure>
+        <figcaption>
+          <h3>Reviews fall with every extra day.</h3>
+          <p>Average review out of 5, by how late the parcel arrived.</p>
+        </figcaption>
+        <ul class="delays">
+          {data.delayReview.map((row, i) => (
+            <li>
+              <b>{delays[i]}</b>
+              <span class:list={['bar', i ? 'late' : 'revenue']} style={`--v:${row.avgReview / 5}`}>{row.avgReview.toFixed(2)}</span>
+              <small>{percent(row.negative)} left 1 or 2 stars, from {row.orders.toLocaleString('en-GB')} reviewed orders</small>
+            </li>
+          ))}
+        </ul>
+      </figure>
+      <figure>
+        <figcaption>
+          <h3>Late orders jump when demand peaks.</h3>
+          <p>Share of delivered orders that arrived late each month. Hover over a bar to read it, or open the full list below.</p>
+        </figcaption>
+        <ol class="months">
+          {months.map((row) => (
+            <li class:list={{ peak: peaks.has(row.month) }} style={`--v:${row.lateRate / 0.2}`}>
+              <span class="value">{peaks.has(row.month) && <em>{peaks.get(row.month)}</em>}{percent(row.lateRate, 1)}<span class="when">{month(row.month)}</span></span>
+              <i />
+            </li>
+          ))}
+        </ol>
+        <p class="ends" aria-hidden="true"><span>Jan 2017</span><span>Aug 2018</span></p>
+        <details>
+          <summary>See every month</summary>
+          <table class="list">
+            <thead><tr><th scope="col">Month</th><th scope="col">Arrived late</th></tr></thead>
+            <tbody>{months.map((row) => <tr><th scope="row">{month(row.month)}</th><td>{percent(row.lateRate, 1)}</td></tr>)}</tbody>
+          </table>
+        </details>
+      </figure>
+    </>
+  )
+}
+
+<style>
+  figure {
+    --rose: #e0457b;
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  figure h3 {
+    max-width: 16em;
+    font-size: clamp(2.1rem, 3.4vw, 3.4rem);
+    line-height: 0.88;
+  }
+  figcaption p {
+    max-width: 38rem;
+    margin-top: 0.7rem;
+  }
+  ul,
+  ol,
+  .legend {
+    margin-top: 1.8rem;
+  }
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .legend span::before {
+    content: '';
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-right: 0.5rem;
+    background: var(--c);
+  }
+  .revenue {
+    --c: var(--color-cobalt);
+  }
+  .customers,
+  .late {
+    --c: var(--rose);
+  }
+  .segments li,
+  .delays li {
+    display: grid;
+    gap: 2px;
+    margin-top: 1.3rem;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar::before {
+    content: '';
+    width: calc(var(--v) * (100% - 5rem));
+    min-width: 3px;
+    height: 1.2rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--c);
+  }
+  .delays .bar {
+    font: 900 2.4rem/1 var(--font-display);
+  }
+  .delays .bar::before {
+    height: 2.4rem;
+  }
+  small {
+    font-size: 1rem;
+  }
+  .scroll {
+    position: relative;
+    margin-top: 1.8rem;
+    overflow-x: auto;
+  }
+  .cohorts {
+    width: 100%;
+    min-width: 44rem;
+    border-spacing: 2px;
+    border-collapse: separate;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .cohorts th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cohorts th:first-child {
+    position: sticky;
+    left: 0;
+    padding-right: 0.8rem;
+    background: var(--color-mist);
+    text-align: left;
+  }
+  .cohorts td {
+    height: 1.7rem;
+  }
+  .cohorts td[style] {
+    background: color-mix(in srgb, var(--color-cobalt) var(--mix), #fff);
+  }
+  .cohorts .deep {
+    color: #fff;
+  }
+  .months {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: clamp(15rem, 30vw, 24rem);
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .months li {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+  }
+  .months i {
+    display: block;
+    height: calc(var(--v) * 82%);
+    border-radius: 4px 4px 0 0;
+    background: var(--color-cobalt);
+  }
+  .months .peak i {
+    background: var(--rose);
+  }
+  .value {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--v) * 82% + 0.4rem);
+    z-index: 1;
+    translate: -50% 0;
+    padding: 0.15rem 0.4rem;
+    background: var(--color-mist);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .value em,
+  .when {
+    display: block;
+    font-style: normal;
+    font-weight: 500;
+  }
+  .peak .value {
+    opacity: 1;
+  }
+  .peak .when {
+    display: none;
+  }
+  .months:hover .peak .value {
+    opacity: 0;
+  }
+  .months li:hover .value {
+    z-index: 2;
+    opacity: 1;
+  }
+  .months li:hover i {
+    opacity: 0.75;
+  }
+  .months li:first-child .value {
+    left: 0;
+    translate: 0 0;
+  }
+  .months li:last-child .value {
+    left: auto;
+    right: 0;
+    translate: 0 0;
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+  summary {
+    padding: 0.8rem 0;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .list {
+    width: min(100%, 24rem);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+  .list td {
+    text-align: right;
+  }
+  .list tr {
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .list :is(th, td) {
+    padding: 0.4rem 0;
+    font-weight: 500;
+  }
+  .list thead :is(th, td) {
+    font-weight: 700;
+  }
+  .list th:last-child {
+    text-align: right;
+  }
+  @media (min-width: 48rem) {
+    .segments li,
+    .delays li {
+      grid-template-columns: 13rem 1fr;
+      column-gap: 1.5rem;
+    }
+    .segments b {
+      grid-row: span 2;
+      align-self: center;
+    }
+    .segments .bar,
+    .delays .bar,
+    .delays small {
+      grid-column: 2;
+    }
+    .delays b {
+      align-self: center;
+    }
+  }
+</style>

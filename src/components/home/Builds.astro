@@ -1,0 +1,94 @@
+---
+const screens = [
+  { name: 'trip', alt: 'Pocket Trip day-by-day plan' },
+  { name: 'home', alt: 'Pocket Trip home screen' },
+  { name: 'explore', alt: 'Pocket Trip destination ideas' },
+]
+---
+
+<section class="builds" aria-labelledby="builds-title">
+  <div class="text">
+    <h2 id="builds-title">I build apps too.</h2>
+    <p>Pocket Trip is a travel planner for iOS and Android that keeps every plan on your phone.</p>
+    <p class="about">Expo, React Native and TypeScript.</p>
+    <a class="pill pill-yellow" href="https://aniruddha-bane.github.io/pocket-trip/">Open Pocket Trip</a>
+  </div>
+  <div class="phones">
+    {screens.map((s) => <img src={`/images/pocket-trip/screen-${s.name}.webp`} alt={s.alt} width="590" height="1278" loading="lazy" />)}
+  </div>
+</section>
+
+<style>
+  .builds {
+    display: grid;
+    background: var(--color-ink);
+    color: var(--color-mist);
+  }
+  .text {
+    padding: clamp(5rem, 9vw, 8rem) var(--gutter) 3.5rem;
+  }
+  h2 {
+    max-width: 5em;
+    font-size: clamp(4.2rem, 9.4vw, 10.5rem);
+    line-height: 0.76;
+  }
+  p {
+    max-width: 28rem;
+    margin-top: 1.8rem;
+    font-size: 1.2rem;
+  }
+  .about {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  .pill {
+    margin-top: 1.8rem;
+  }
+  .phones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: clamp(24rem, 100vw, 46rem);
+    padding: clamp(2.5rem, 5vw, 5rem) 1rem 0;
+    background: var(--color-pink);
+    overflow: hidden;
+  }
+  .phones img {
+    width: 33%;
+    max-width: 19rem;
+    height: auto;
+    border-radius: 9% / 4.2%;
+    transition: translate 0.5s var(--ease-spring), rotate 0.5s var(--ease-spring);
+  }
+  .phones img:first-child {
+    rotate: -7deg;
+    translate: 12% 12%;
+  }
+  .phones img:nth-child(2) {
+    z-index: 1;
+  }
+  .phones img:last-child {
+    rotate: 7deg;
+    translate: -12% 12%;
+  }
+  .phones:hover img:first-child {
+    rotate: -11deg;
+    translate: 3% 10%;
+  }
+  .phones:hover img:last-child {
+    rotate: 11deg;
+    translate: -3% 10%;
+  }
+  @media (min-width: 60rem) {
+    .builds {
+      grid-template-columns: 5fr 7fr;
+    }
+    .text {
+      align-self: center;
+      padding-block: 5rem;
+    }
+    .phones {
+      height: clamp(34rem, 52vw, 56rem);
+    }
+  }
+</style>

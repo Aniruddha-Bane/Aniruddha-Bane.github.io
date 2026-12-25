@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** File name in public/images/character, without the extension. */
+  name: string
+  alt: string
+  /** How wide the image is on screen, for the browser to pick a file. */
+  sizes: string
+  /** Set for images visible when the page opens. */
+  first?: boolean
+  width?: number
+  height?: number
+  [attribute: string]: unknown
+}
+const { name, alt, sizes, first = false, width = 1122, height = 1402, ...rest } = Astro.props
+const full = `/images/character/${name}.webp`
+---
+
+<img
+  {...rest}
+  src={full}
+  srcset={`/images/character/small/${name}.webp 640w, ${full} ${width}w`}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={first ? 'eager' : 'lazy'}
+/>

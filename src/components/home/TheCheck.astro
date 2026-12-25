@@ -1,0 +1,203 @@
+---
+import Me from '../ui/Me.astro'
+const matches = [
+  { value: '£518,035', what: 'last-year revenue from lapsed customers', where: 'Python and SQL agree' },
+  { value: '96,203', what: 'delivered orders analysed', where: 'Python and SQL agree' },
+  { value: '222', what: 'cohort retention cells', where: 'Python and Power BI agree' },
+]
+const words = (line: string) => line.split(' ')
+---
+
+<section id="the-check" class="check" aria-labelledby="check-title" data-check>
+  <h2 id="check-title" class="sr-only">How one customer was counted by mistake</h2>
+  <div class="stage">
+    <div class="beat count" data-beat="count">
+      <p><span class="who" data-python>Python said</span> <span class="number">98<span class="roll"><span data-four>4</span></span>.</span></p>
+      <p data-sql><span class="who">SQL said</span> <span class="number">98<span class="roll"><span data-three>3</span></span>.</span></p>
+    </div>
+    <div class="beat" data-beat="cancelled">
+      <p class="big">{words('One customer had cancelled their whole order.').map((w) => <span data-word>{w} </span>)}</p>
+    </div>
+    <div class="beat mine" data-beat="mine">
+      <p class="big">{words('My code still counted them.').map((w) => <span data-word>{w} </span>)}</p>
+      <Me
+        name="scene-owning-up"
+        sizes="(min-width: 48rem) 40vw, 80vw"
+        alt="Aniruddha raising a hand to own up to a mistake"
+        data-me
+      />
+    </div>
+    <div class="beat twice" data-beat="twice">
+      <p class="big">{words('So now I check everything twice.').map((w) => <span data-word>{w} </span>)}</p>
+      <dl>
+        {
+          matches.map((m) => (
+            <div data-match>
+              <dt>{m.what}<span>{m.where}</span></dt>
+              <dd>
+                <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10l6 7L20 3M14 14l3 3L32 3" /></svg>
+                {m.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The animation library loads once the page is idle, so it never delays the headline.
+  const section = document.querySelector<HTMLElement>('[data-check]')
+  const start = async () => {
+    const { startScene } = await import('../../motion/scene.ts')
+    if (section) startScene(section)
+  }
+  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200))
+  if (document.readyState === 'complete') soon()
+  else addEventListener('load', soon, { once: true })
+</script>
+
+<style>
+  .check {
+    background: var(--color-yellow);
+  }
+  .stage {
+    display: grid;
+    gap: 4rem;
+    padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+    overflow: hidden;
+  }
+  p {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+  }
+  .big {
+    max-width: 8.2em;
+    font-size: clamp(4.4rem, min(15.5vw, 27svh), 17rem);
+    line-height: 0.74;
+  }
+  .big span {
+    display: inline-block;
+    white-space: pre;
+  }
+  .who {
+    display: block;
+    font-size: clamp(3.4rem, min(9vw, 15svh), 10rem);
+    line-height: 0.8;
+  }
+  .number {
+    display: block;
+    margin-left: -0.04em;
+    font-size: clamp(9rem, min(52vw, 92svh), 66rem);
+    line-height: 0.66;
+    letter-spacing: -0.07em;
+    padding-bottom: 0.06em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .roll,
+  .roll span {
+    display: inline-block;
+  }
+  .mine {
+    position: relative;
+  }
+  .mine .big {
+    max-width: 4.3em;
+    font-size: clamp(4.4rem, min(14vw, 25svh), 16rem);
+  }
+  .mine img {
+    width: clamp(13rem, 34vw, 40rem);
+    height: auto;
+    margin: 2rem 0 0 auto;
+  }
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 7svh, 5rem);
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-top: 0.8rem;
+    border-top: 3px solid var(--color-ink);
+  }
+  dd {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font: 900 clamp(2.4rem, 4.6vw, 4.6rem) / 0.9 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  dd svg {
+    width: 0.85em;
+    fill: none;
+    stroke: var(--color-cobalt);
+    stroke-width: 4;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dt span {
+    display: block;
+    font-weight: 500;
+  }
+  @media (min-width: 48rem) {
+    dl {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  /* With motion: one screen held in place while the beats play over a tall track. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .check {
+      height: 330svh;
+    }
+    :global(.js) .stage {
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100svh;
+      padding-block: 0;
+    }
+    :global(.js) .beat {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-inline: var(--gutter);
+    }
+    :global(.js) .beat:not(.count) {
+      visibility: hidden;
+    }
+    :global(.js) .count p {
+      position: absolute;
+      left: var(--gutter);
+      top: 50%;
+      translate: 0 -50%;
+    }
+    :global(.js) .count [data-sql] {
+      opacity: 0;
+    }
+    :global(.js) .mine img {
+      position: absolute;
+      right: 2vw;
+      bottom: 0;
+      width: min(44vw, 66svh);
+      margin: 0;
+    }
+    @media (max-width: 47.99rem) {
+      :global(.js) .mine {
+        justify-content: flex-start;
+        padding-top: 6.5rem;
+      }
+      :global(.js) .mine img {
+        right: -6vw;
+        width: min(86vw, 46svh);
+      }
+    }
+  }
+</style>

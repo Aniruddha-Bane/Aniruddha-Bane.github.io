@@ -1,0 +1,241 @@
+---
+import Me from '../ui/Me.astro'
+import charts from '../../data/charts.json'
+
+const names = ['On time', '1 to 3 days late', '4 to 7 days late', '8 or more days late']
+const steps = charts.delayReview.map((row, i) => ({
+  name: names[i] ?? row.bucket,
+  score: row.avgReview.toFixed(2),
+  fill: (row.avgReview / 5) * 100,
+  unhappy: Math.round(row.negative * 100),
+}))
+const [first] = steps
+---
+
+<section class="delivery" aria-labelledby="delivery-title">
+  <h2 id="delivery-title">Every late day costs stars.</h2>
+
+  <fieldset data-delay>
+    <legend>How late is the parcel?</legend>
+    <div class="choices">
+      {
+        steps.map((step, i) => (
+          <label>
+            <input type="radio" name="delay" value={i} checked={i === 0} data-score={step.score} data-fill={step.fill} data-unhappy={step.unhappy} />
+            <span>{step.name}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="result">
+    <p class="score"><span data-score>{first?.score}</span> <small>out of 5, on average</small></p>
+    <div class="stars" style={`--fill: ${first?.fill}%`} data-stars aria-hidden="true">
+      <svg viewBox="0 0 500 96" class="empty"><use href="#five-stars"></use></svg>
+      <svg viewBox="0 0 500 96" class="full">
+        <defs>
+          <path id="one-star" d="M50 2l14 30 33 4-24 23 6 33-29-16-29 16 6-33L3 36l33-4z"></path>
+          <g id="five-stars">{[0, 100, 200, 300, 400].map((x) => <use href="#one-star" transform={`translate(${x + 5} 5) scale(.9)`} />)}</g>
+        </defs>
+        <use href="#five-stars"></use>
+      </svg>
+    </div>
+    <p class="unhappy" aria-live="polite"><b><span data-unhappy>{first?.unhappy}</span>%</b> of these customers left 1 or 2 stars.</p>
+    <Me
+      class="me"
+      name="delivery-parcel"
+      sizes="(min-width: 48rem) 40vw, 70vw"
+      alt="Aniruddha hurrying with a late parcel"
+    />
+  </div>
+
+  <div class="story">
+    <h3>72% of late orders left the seller on time.</h3>
+    <div>
+      <p>
+        The delay happened on the road, so warning sellers wouldn’t fix most of it. I ranked the routes, sellers and
+        delivery promises that would.
+      </p>
+      <p class="about">99,441 orders in 9 linked tables from the Olist marketplace in Brazil. Python, PostgreSQL and Power BI.</p>
+      <a class="pill pill-ink" href="/projects/delivery-experience/">Read the delivery study</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const field = document.querySelector<HTMLFieldSetElement>('[data-delay]')
+  const section = field?.closest('section')
+  const score = section?.querySelector<HTMLElement>('.score [data-score]')
+  const unhappy = section?.querySelector<HTMLElement>('.unhappy [data-unhappy]')
+  const stars = section?.querySelector<HTMLElement>('[data-stars]')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  let frame = 0
+
+  field?.addEventListener('change', (event) => {
+    const { dataset, value } = event.target as HTMLInputElement
+    if (!score || !unhappy || !stars || !section) return
+    stars.style.setProperty('--fill', `${dataset['fill']}%`)
+    section.style.setProperty('--late', value)
+    unhappy.textContent = dataset['unhappy'] ?? ''
+    const from = Number(score.textContent)
+    const to = Number(dataset['score'])
+    const began = performance.now()
+    cancelAnimationFrame(frame)
+    const count = (now: number) => {
+      const t = calm.matches ? 1 : Math.min((now - began) / 500, 1)
+      score.textContent = (from + (to - from) * (1 - (1 - t) ** 3)).toFixed(2)
+      if (t < 1) frame = requestAnimationFrame(count)
+    }
+    frame = requestAnimationFrame(count)
+  })
+</script>
+
+<style>
+  .delivery {
+    --late: 0;
+    padding: clamp(5rem, 10vw, 9rem) var(--gutter) clamp(4.5rem, 8vw, 8rem);
+    background: var(--color-pink);
+    overflow: hidden;
+  }
+  h2 {
+    font-size: clamp(4.4rem, 13vw, 15rem);
+    line-height: 0.74;
+  }
+  fieldset {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  legend {
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label span {
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: 0.4rem 1.2rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 99px;
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
+    transition: scale 0.35s var(--ease-spring);
+  }
+  label:hover span {
+    scale: 1.04;
+  }
+  input:checked + span {
+    background: var(--color-ink);
+    color: var(--color-mist);
+  }
+  input:focus-visible + span {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  .result {
+    position: relative;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .score {
+    font: 900 clamp(8rem, 27vw, 30rem) / 0.66 var(--font-display);
+    letter-spacing: -0.06em;
+    padding-bottom: 0.1em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  small {
+    display: block;
+    margin-top: 2.2rem;
+    font: 650 1.2rem/1.3 var(--font-text);
+    letter-spacing: 0;
+  }
+  .stars {
+    position: relative;
+    max-width: 62rem;
+    margin-top: 1rem;
+  }
+  .stars svg {
+    display: block;
+    width: 100%;
+  }
+  .empty {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+  }
+  .full {
+    position: absolute;
+    inset: 0;
+    fill: var(--color-ink);
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+    transition: clip-path 0.6s var(--ease-quick);
+  }
+  .unhappy {
+    margin-top: 1.4rem;
+    font-size: 1.2rem;
+  }
+  .me {
+    display: block;
+    width: min(74%, 22rem);
+    height: auto;
+    margin: 1.5rem auto 0;
+    translate: calc(var(--late) * -5%) 0;
+    transition: translate 0.8s var(--ease-quick);
+  }
+  .story {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+  h3 {
+    max-width: 9em;
+    font-size: clamp(3rem, 6vw, 6.6rem);
+    line-height: 0.8;
+  }
+  .story p {
+    max-width: 34rem;
+    font-size: 1.2rem;
+  }
+  .story .about {
+    margin-top: 0.8rem;
+    font-size: 1.0625rem;
+  }
+  .pill {
+    margin-top: 1.8rem;
+  }
+  @media (min-width: 48rem) {
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .stars {
+      width: 58%;
+    }
+    .me {
+      position: absolute;
+      right: 0;
+      bottom: -2rem;
+      width: min(38%, 38rem);
+      margin: 0;
+    }
+    .story {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+    }
+  }
+</style>
