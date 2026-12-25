@@ -1,20 +1,30 @@
-// Post-build: give each case study its own static entry so GitHub Pages serves it with HTTP 200
-// (and per-page title / description / social tags), instead of relying on the 404.html SPA fallback.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Post-build: write real HTML for every page, so text shows before JavaScript loads and search engines
+// can read it. Each case study also gets its own address (HTTP 200), title, description and share image.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const SITE = 'https://aniruddha-bane.github.io'
 const pages = [
   {
     slug: 'customer-retention',
-    title: 'Customer Retention & Revenue Health — Case study | Aniruddha Bane',
+    photo: 'gifts',
+    title: 'Customer Retention & Revenue Health: case study | Aniruddha Bane',
     desc: 'Which customers drive revenue, which are slipping away, and how much is at stake for a UK online retailer. Python, PostgreSQL, Excel and Power BI.',
   },
   {
     slug: 'delivery-experience',
-    title: 'Marketplace Delivery Experience — Case study | Aniruddha Bane',
+    photo: 'saopaulo',
+    title: 'Marketplace Delivery Experience: case study | Aniruddha Bane',
     desc: 'Why late deliveries cost review stars on a Brazilian marketplace, and which routes, sellers and promises to fix first. Python, PostgreSQL, Excel and Power BI.',
   },
 ]
+
+const { render } = await import(new URL('../node_modules/.ssr/entry-server.js', import.meta.url))
+const EMPTY = '<div id="root"></div>'
+const fill = async (html, path) => {
+  if (!html.includes(EMPTY)) throw new Error('postbuild: root element not found')
+  const page = await render(path)
+  return html.replace(EMPTY, () => `<div id="root">${page}</div>`)
+}
 
 const base = readFileSync('dist/index.html', 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -33,8 +43,21 @@ for (const p of pages) {
   html = swap(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${esc(p.title)}$2`)
   html = swap(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(p.desc)}$2`)
   html = swap(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(p.title)}$2`)
+  html = swap(html, /(<meta property="og:image" content=")[^"]*(")/, `$1${SITE}/og-${p.slug}.png$2`)
+  html = swap(html, /(<meta property="og:image:alt" content=")[^"]*(")/, `$1${esc(p.title)}$2`)
+  html = swap(html, /(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(p.desc)}$2`)
+  html = swap(html, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${SITE}/og-${p.slug}.png$2`)
+  // the header image is the first thing seen on a case study, so ask for it early
+  html = swap(
+    html,
+    /<\/title>/,
+    `</title>
+    <link rel="preload" as="image" href="/photo/${p.photo}.webp" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="/photo/${p.photo}-phone.webp" media="(max-width: 767px)" />`,
+  )
   mkdirSync(`dist/projects/${p.slug}`, { recursive: true })
-  writeFileSync(`dist/projects/${p.slug}/index.html`, html)
+  writeFileSync(`dist/projects/${p.slug}/index.html`, await fill(html, `/projects/${p.slug}/`))
 }
-copyFileSync('dist/index.html', 'dist/404.html')
+writeFileSync('dist/index.html', await fill(base, '/'))
+writeFileSync('dist/404.html', await fill(base.replace('content="index, follow"', 'content="noindex"'), '/404'))
 console.log(`postbuild: ${pages.length} case-study pages + 404.html`)

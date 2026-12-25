@@ -18,8 +18,8 @@ export type Faq = { q: string; a: string }
 
 export type Project = {
   slug: string
-  index: string
   title: string
+  heading: string
   short: string
   question: string
   stakeholder: string
@@ -41,8 +41,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'customer-retention',
-    index: '01',
     title: 'Customer Retention & Revenue Health',
+    heading: 'Customer retention and revenue health',
     short: 'Which customers drive revenue, which are slipping away, and how much is at stake for a UK online retailer.',
     question: 'Which customers drive revenue, which ones are slipping away, and how much is at stake?',
     stakeholder: 'CRM manager deciding where to spend the retention budget',
@@ -77,7 +77,7 @@ export const projects: Project[] = [
       },
       {
         title: '£518k sits with lapsed customers',
-        body: '6.5% of last-year customer revenue came from 983 customers who have now lapsed. "Lapsed" = more than 148 days without an order, the 90th percentile of real purchase gaps, not a guessed threshold.',
+        body: '6.5% of last-year customer revenue came from 983 customers who have now lapsed. “Lapsed” means more than 148 days without an order, the 90th percentile of real purchase gaps, not a guessed threshold.',
       },
       {
         title: 'Cancellations are an account problem, not a country problem',
@@ -136,7 +136,7 @@ WHERE gap_days IS NOT NULL;`,
       { title: 'Win back the top 50 lapsed accounts', body: 'They hold £650k of lifetime revenue. Assign each to an account manager and measure against a held-out group.' },
       { title: 'A 30/60/90-day second-order journey', body: 'Lift month-1 retention above the ~20% baseline with reorder reminders and a second-order incentive.' },
       { title: 'September reactivation for Q4 buyers', body: 'Time it before the Sep–Nov peak that brings in 41% of sales, instead of spring discounts.' },
-      { title: 'Protect Champions', body: 'Alert the account owner when a Champion goes 60 days without ordering — about twice the median 32-day gap.' },
+      { title: 'Protect Champions', body: 'Alert the account owner when a Champion goes 60 days without ordering, about twice the median 32-day gap.' },
       { title: 'Investigate acquisition', body: 'New-customer revenue fell 37%. The data has no channel information, so the next step is marketing data.' },
     ],
     limitations: [
@@ -166,8 +166,8 @@ WHERE gap_days IS NOT NULL;`,
   },
   {
     slug: 'delivery-experience',
-    index: '02',
     title: 'Marketplace Delivery Experience',
+    heading: 'Marketplace delivery experience',
     short: 'Why late deliveries cost review stars on a Brazilian marketplace, and which routes, sellers and promises to fix first.',
     question: 'How much does late delivery hurt satisfaction, and which routes, sellers and promises should operations fix first?',
     stakeholder: 'Head of Marketplace Operations',
@@ -181,7 +181,7 @@ WHERE gap_days IS NOT NULL;`,
     },
     stack: ['Python', 'pandas', 'PostgreSQL', 'Excel', 'Power BI', 'DAX'],
     hero: [
-      { value: '4.29 → 1.70', label: 'average review, on time vs 8+ days late' },
+      { value: '1.70', label: 'stars on average when a parcel is 8 or more days late. On time it is 4.29.' },
       { value: '72%', label: 'of late orders were handed to the carrier on time' },
       { value: '17.6%', label: 'of all late orders come from one route, SP → RJ' },
     ],
@@ -190,7 +190,7 @@ WHERE gap_days IS NOT NULL;`,
     findings: [
       {
         title: 'Lateness drives 1-star reviews, and the effect grows with the delay',
-        body: 'On time: 4.29★ (9% negative). 1–3 days late: 3.29★ (32%). 8+ days late: 1.70★ (79%). The gap holds inside all 17 states with enough data.',
+        body: 'On time: 4.29 stars (9% negative). 1–3 days late: 3.29 (32%). 8+ days late: 1.70 (79%). The gap holds inside all 17 states with enough data.',
       },
       {
         title: 'Most delays happen in transit, not at the seller',
@@ -198,7 +198,7 @@ WHERE gap_days IS NOT NULL;`,
       },
       {
         title: 'One route dominates',
-        body: 'SP → RJ: 8,031 orders, 14.3% late, 17.6% of all late orders — about 600 more than the average rate would produce.',
+        body: 'São Paulo to Rio de Janeiro (SP → RJ): 8,031 orders, 14.3% late, 17.6% of all late orders, about 600 more than the average rate would produce.',
       },
       {
         title: 'Spikes follow demand peaks',
@@ -218,7 +218,7 @@ WHERE gap_days IS NOT NULL;`,
       { step: 'Not delivered', detail: '2,881 shipped/cancelled/unavailable orders excluded from delivery KPIs (no delivery date to measure).' },
       { step: 'Impossible timestamps', detail: '185 orders kept for lateness and reviews, with stage durations blanked rather than trusted.' },
       { step: 'Duplicate reviews', detail: '547 orders with 2+ reviews: kept the latest answered review.' },
-      { step: 'Definition of late', detail: 'Delivered date > promised date — compared as dates, because the promise has no time of day.' },
+      { step: 'Definition of late', detail: 'Delivered after the promised date. Compared as dates, because the promise has no time of day.' },
       { step: 'Validation', detail: '9 automated checks (unique order_id, window, is_late consistency, no negative durations, …). Final: 96,203 delivered orders.' },
     ],
     sql: {
@@ -270,7 +270,7 @@ FROM scored;`,
       { title: 'Stop shrinking the promise', body: 'Set promises per route from historical transit times (e.g. the 85th percentile), not one national target.' },
       { title: 'Prepare for peaks', body: 'Add buffer days and secure carrier capacity before Black Friday and similar peaks.' },
       { title: 'Coach the top 20 sellers', body: 'Use the missed-handover flag to separate seller process problems from route problems.' },
-      { title: 'Message customers proactively', body: 'When an order passes its promised date, send an honest new date — and test whether it protects the review.' },
+      { title: 'Message customers proactively', body: 'When an order passes its promised date, send an honest new date, and test whether it protects the review.' },
     ],
     limitations: [
       'No carrier identity, costs or margins: impact is measured in late orders and stars, not money.',
@@ -280,7 +280,7 @@ FROM scored;`,
     faqs: [
       {
         q: 'Why rank sellers by “excess late orders” instead of late rate?',
-        a: 'A pure rate ranking favours tiny sellers — one late order out of five is 20%. Excess = late orders − orders × marketplace rate, so it balances how bad a seller is with how many customers they affect.',
+        a: 'A pure rate ranking favours tiny sellers: one late order out of five is 20%. Excess = late orders − orders × marketplace rate, so it balances how bad a seller is with how many customers they affect.',
       },
       {
         q: 'How do you know lateness causes bad reviews and not geography?',
@@ -298,13 +298,4 @@ FROM scored;`,
   },
 ]
 
-export const skills = [
-  { name: 'Python & pandas', evidence: 'Cleaning pipelines, cohort and RFM analysis, automated validation checks' },
-  { name: 'SQL (PostgreSQL)', evidence: 'CTEs, window functions, views, data-quality scripts reconciled with Python' },
-  { name: 'Excel', evidence: 'Formula-driven workbooks: SUMIFS, COUNTIFS, INDEX/MATCH, XLOOKUP, conditional formatting' },
-  { name: 'Power BI & DAX', evidence: 'Star-schema models, 61 measures across two reports, numbers verified against Python' },
-  { name: 'Data visualisation', evidence: 'Matplotlib figures and dashboards with a validated, colour-blind-safe palette' },
-  { name: 'Git & GitHub', evidence: 'Version-controlled, documented, reproducible project repositories' },
-]
-
-export const learning = ['Statistics for analysts', 'NumPy', 'A/B test design']
+export const learning = ['statistics for analysts', 'NumPy', 'A/B test design']
