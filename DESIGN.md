@@ -45,7 +45,7 @@ Yellow means "look here". Use it for the odd one, the lens, the main action and 
 
 ## Sections
 
-Each section has its own ground and layout: hero (cobalt), the 984 or 983 scene (yellow, pinned with CSS `position: sticky`), retention (mist, a bar made of 24 and 76 people), delivery (pink, a score that falls as the parcel gets later), toolkit (mist, giant rows that open), about (cobalt), Pocket Trip (ink and pink) and the résumé (yellow). Case studies share one template in `src/pages/projects/[slug].astro`.
+Each section has its own ground and layout: hero (cobalt), the 984 or 983 scene (yellow, pinned with CSS `position: sticky`), retention (mist, a bar made of 24 and 76 people), delivery (pink, a score that falls as the parcel gets later), toolkit (mist, giant rows that open), about (cobalt), Pocket Trip (ink and pink), the Red Bull recording (mist) and the résumé (yellow). Case studies share one template in `src/pages/projects/[slug].astro`.
 
 ## Speed
 

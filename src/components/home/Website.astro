@@ -1,0 +1,132 @@
+<section class="website" aria-labelledby="website-title" data-website>
+  <h2 id="website-title">And websites.</h2>
+  <div class="text">
+    <p>
+      A Red Bull landing page, built to practise 3D and scroll animation. A 3D can spins through five flavours while the
+      whole page changes colour behind it.
+    </p>
+    <p class="about">Next.js, React, TypeScript, Tailwind CSS, GSAP and Three.js.</p>
+  </div>
+  <figure>
+    <div class="screen">
+      <video
+        controls
+        muted
+        loop
+        playsinline
+        preload="none"
+        width="1280"
+        height="732"
+        poster="/videos/red-bull.webp"
+        aria-label="Screen recording of the Red Bull landing page, without sound: a can spins from flavour to flavour as the page scrolls"
+      >
+        <source src="/videos/red-bull-small.mp4" type="video/mp4" media="(max-width: 47.99rem)" />
+        <source src="/videos/red-bull.mp4" type="video/mp4" />
+      </video>
+      <button class="pill pill-yellow" type="button" hidden>Play</button>
+    </div>
+    <figcaption>
+      A recording of a personal learning project, not made for or connected with Red Bull. The name, logo, can designs and
+      photos belong to Red Bull GmbH.
+    </figcaption>
+  </figure>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-website]')
+  const video = section?.querySelector('video')
+  const button = section?.querySelector('button')
+
+  if (video && button) {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    // Plays by itself only for people who have not asked for less motion or less data, and never after they pause it.
+    let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData
+    video.controls = false
+    button.hidden = false
+    const label = () => (button.textContent = video.paused ? 'Play' : 'Pause')
+    const play = () => video.play().catch(label)
+    video.addEventListener('play', label)
+    video.addEventListener('pause', label)
+    button.addEventListener('click', () => {
+      auto = video.paused
+      if (video.paused) play()
+      else video.pause()
+    })
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) video.pause()
+        else if (auto) play()
+      },
+      { threshold: 0.35 },
+    ).observe(video)
+  }
+</script>
+
+<style>
+  .website {
+    display: grid;
+    gap: 1.8rem 3rem;
+    padding: clamp(5rem, 9vw, 8rem) var(--gutter);
+  }
+  h2 {
+    font-size: clamp(4.2rem, 9.4vw, 10.5rem);
+    line-height: 0.76;
+  }
+  .text p {
+    max-width: 32rem;
+    font-size: 1.2rem;
+  }
+  .text .about {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  figure {
+    margin-top: 1rem;
+  }
+  .screen {
+    position: relative;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 732;
+    object-fit: cover;
+    border-block: 3px solid var(--color-ink);
+    background: #1a286b;
+  }
+  button {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    min-width: 6.5rem;
+    cursor: pointer;
+  }
+  figcaption {
+    max-width: 44rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 47.99rem) {
+    /* The recording is small on a phone, so the button sits under it instead of on top. */
+    button {
+      position: static;
+      margin: 1rem var(--gutter) 0;
+    }
+  }
+  @media (min-width: 60rem) {
+    .website {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+    }
+    figure {
+      grid-column: 1 / -1;
+    }
+    .screen {
+      margin-inline: 0;
+    }
+    video {
+      border-inline: 3px solid var(--color-ink);
+    }
+  }
+</style>
