@@ -13,7 +13,7 @@ export const cleaningRows: Record<string, RowLedger> = {
       { name: 'Stock write-offs', rows: 3391, why: 'Inventory changes with no price and no customer' },
       { name: 'No price', rows: 2572, why: 'Free samples and system lines' },
       { name: 'Bad-debt entries', rows: 6, why: 'Accounting entries, not customer orders' },
-      { name: 'Typing errors', rows: 4, why: 'Two orders of 80,995 units, entered and cancelled the same day' },
+      { name: 'Typing errors', rows: 4, why: 'Two orders, of 80,995 and 74,215 units, entered and cancelled the same day' },
     ],
   },
   'delivery-experience': {

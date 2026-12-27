@@ -65,11 +65,11 @@ export const projects: Project[] = [
     findings: [
       {
         title: 'Growth now rests on existing customers',
-        body: 'Jan–Nov 2011 revenue was +2.3% year on year. Returning-customer revenue grew 12%, while revenue from new customers fell 37% (Jul–Nov comparison).',
+        body: 'Jan–Nov 2011 revenue was +2.3% year on year. Returning-customer revenue grew 12%, while the number of new customers fell 37% (Jul–Nov comparison).',
       },
       {
         title: 'About 1 in 5 new customers comes back',
-        body: 'Month-1 retention is around 20% across cohorts, so most first orders are also last orders.',
+        body: 'Month-1 retention is around 20% across cohorts, so most new customers don’t buy again the next month.',
       },
       {
         title: 'Revenue is concentrated',
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     ],
     cleaning: [
       { step: 'Sheet overlap', detail: 'The source workbook’s two sheets both contained 1–9 Dec 2010: 22,523 duplicated rows removed.' },
-      { step: 'Mis-keyed bulk orders', detail: 'Two orders of 80,995 units were entered and cancelled the same day. Left in, they would inflate leakage from 2.4% to 3.6%.' },
+      { step: 'Mis-keyed bulk orders', detail: 'Two orders, of 80,995 and 74,215 units, were entered and cancelled the same day. Left in, they would inflate leakage from 2.4% to 3.6%.' },
       { step: 'Missing Customer IDs', detail: '13% of sales have none. Kept for revenue totals, excluded from customer-level analysis.' },
       { step: 'Special codes', detail: 'Postage, bank charges, samples and manual adjustments separated from product sales.' },
       { step: 'Validation', detail: '8 documented cleaning steps with a row-count log, then 9 automated checks that must all pass.' },
@@ -137,7 +137,7 @@ WHERE gap_days IS NOT NULL;`,
       { title: 'A 30/60/90-day second-order journey', body: 'Lift month-1 retention above the ~20% baseline with reorder reminders and a second-order incentive.' },
       { title: 'September reactivation for Q4 buyers', body: 'Time it before the Sep–Nov peak that brings in 41% of sales, instead of spring discounts.' },
       { title: 'Protect Champions', body: 'Alert the account owner when a Champion goes 60 days without ordering, about twice the median 32-day gap.' },
-      { title: 'Investigate acquisition', body: 'New-customer revenue fell 37%. The data has no channel information, so the next step is marketing data.' },
+      { title: 'Investigate acquisition', body: 'The number of new customers fell 37%. The data has no channel information, so the next step is marketing data.' },
     ],
     limitations: [
       'One retailer, 2009–2011.',
@@ -202,7 +202,7 @@ WHERE gap_days IS NOT NULL;`,
       },
       {
         title: 'Spikes follow demand peaks',
-        body: 'Black Friday 2017 (12.4% late) and Feb–Mar 2018 (14–19%) hold 35% of all late orders.',
+        body: 'Black Friday 2017 (12.4% late) and Feb–Mar 2018 (14–19%) hold 48% of all late orders.',
       },
       {
         title: 'Promises are shrinking faster than delivery times',
